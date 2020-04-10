@@ -44,7 +44,7 @@ Most common business case in Company X:  Sales  Accounting (billing and accou
 Model as-is:
 Each function performs as their own 
 
-Sales --> Accounting --> Consulting --> IT --> Marketing
+Sales -> Accounting -> Consulting -> IT -> Marketing
  
 The Solution
 
@@ -62,7 +62,7 @@ What solutions should be implemented:
 Model to-be:
 Where order to deliver is performed by co-operation 
 
-Business process <-> Information technology <-> Information Security
+Business process <> Information technology <> Information Security
  
  “Digital business means factoring the latest threats, risks and solutions into every initiative, but too often it’s an afterthought left for IT to address. What strategies and tactics can shift the organizational mindset to view security as a valuable, essential part of every new undertaking? How can security and risk leaders make this level of organizational change happen?”
 
