@@ -68,3 +68,97 @@ Business process <> Information technology <> Information Security
 
 **Gartner**
 
+h3
+a)
+LAB: Role Based Access Control
+Stage 1: Bypass Business Layer Access Control
+login with credentials  Go to edit profile page  Press F12  find out what ‘UpdateProfile’- buttons says in the script. Modify value= ‘DeleteProfile’ and press the button.
+Stage 3: Bypass data layer access control
+Login with credentials
+and while viewing the profile, inspect the code and change Tom’s id ‘105’ to ‘108’ and now you can see Bruce McGuirre’s information.
+
+AJAX Security
+
+DOM Injection:
+Your goal should be to try to get to enable the active button.
+Inspect the active buttons code and remove disable =’’ part. 
+
+LAB: Client Side Filtering.
+You should find the hidden information. CEO’s salary.
+Find 102 in the code and you can see that it is hidden. The salary is 450000.
+
+Authentication Flaws.
+You need to test how secure different passwords are.
+How log does it take to break these according to https://howsecureismypassword.net:
+Password: 123456 = 0 seconds
+Password: abzfezd = 0,02 seconds
+Password: a9z1ezd = 2 seconds
+Password: aB8fEzDq = 2 Hours
+Password: z8!E?7D$ = 2 Days
+Password: My1stPassword!:Redd = 36 quintillion years
+The original result differs from the current one, so I guess there’s more calculating power these days.
+
+b)
+
+Broken Access Control. Restrictions on what authenticated users are allowed to do are often not properly enforced. Attackers can exploit these flaws to access unauthorized functionality and/or data, such as access other users’ accounts, view sensitive files, modify other users’ data, change access rights, etc.
+
+c)
+
+If you could manipulate data or authenticate yourself to delete or change e.g. others bank account information… imagine that! 
+In Finland Salary information widely available via tax officials.
+“The technical impact is attackers acting as users or administrators, or users using privileged functions, or creating, accessing, updating or deleting every record.”
+
+How valuable is your data? 
+Weaknesses in access control are common due to the lack of automatic detection and the lack of functional testing by application developers.
+Access control detection is typically not capable of static or dynamic automation testing. Manual testing is the best way to detect missing or ineffective access control, including HTTP method (GET vs PUT, etc.), Controller, direct destination references, etc.
+
+Is the Application Vulnerable?
+
+Access control enforces policy such that users cannot act outside of their intended permissions. Failures typically lead to unauthorized information disclosure, modification or destruction of all data, or performing a business function outside of the limits of the user. Common access control vulnerabilities include:
+* Bypassing access control checks by modifying the URL, internal application state, or the HTML page, or simply using a custom API attack tool.
+* Allowing the primary key to be changed to another’s users record, permitting viewing or editing someone else’s account.
+* Elevation of privilege. Acting as a user without being logged in, or acting as an admin when logged in as a user.
+* Metadata manipulation, such as replaying or tampering with a JSON Web Token (JWT) access control token or a cookie or hidden field manipulated to elevate privileges, or abusing JWT invalidation.
+* CORS misconfiguration allows unauthorized API access.
+* Force browsing to authenticated pages as an unauthenticated user or to privileged pages as a standard user. Accessing API with missing access controls for POST, PUT and DELETE.
+
+source: owasp.org
+
+d)
+
+In Strategic level:
+-	Understand the organization’s current business conditions and the value of data.
+-	Consider the organization’s risk profile and how interesting it is in the eye of a hacker.
+-	Ensure the availability and capability of necessary staff for the strategy execution and periods of manual and 
+ automated testing.
+-	Hacker events for finding vulnerabilities maybe?
+
+Example Attack Scenarios:
+
+Scenario #1: The application server comes with sample applications that are not removed from the production server. These sample applications have known security flaws attackers use to compromise the server. If one of these applications is the admin console, and default accounts weren’t changed the attacker logs in with default passwords and takes over.
+Scenario #2: Directory listing is not disabled on the server. An attacker discovers they can simply list directories. The attacker finds and downloads the compiled Java classes, which they decompile and reverse engineer to view the code. The attacker then finds a serious access control flaw in the application.
+Scenario #3: The application server’s configuration allows detailed error messages, e.g. stack traces, to be returned to users. This potentially exposes sensitive information or underlying flaws such as component versions that are known to be vulnerable.
+Scenario #4: A cloud service provider has default sharing permissions open to the Internet by other CSP users. This allows sensitive data stored within cloud storage to be accessed.
+
+How to Prevent:
+
+Access control is only effective if enforced in trusted server-side code or server-less API, where the attacker cannot modify the access control check or metadata.
+* With the exception of public resources, deny by default.
+* Implement access control mechanisms once and re-use them throughout the application, including minimizing CORS usage.
+* Model access controls should enforce record ownership, rather than accepting that the user can create, read, update, or delete any record.
+* Unique application business limit requirements should be enforced by domain models.
+* Disable web server directory listing and ensure file metadata (e.g. .git) and backup files are not present within web roots.
+* Log access control failures, alert admins when appropriate (e.g. repeated failures).
+* Rate limit API and controller access to minimize the harm from automated attack tooling.
+* JWT tokens should be invalidated on the server after logout.
+Developers and QA staff should include functional access control unit and integration tests.
+
+source: owasp.org
+https://www.isaca.org/resources/isaca-journal/past-issues/2010/developing-an-information-security-and-risk-management-strategy
+
+
+
+
+
+
+
