@@ -157,6 +157,98 @@ source: owasp.org
 https://www.isaca.org/resources/isaca-journal/past-issues/2010/developing-an-information-security-and-risk-management-strategy
 
 
+h4
+a) Give practical examples of protecting and violating CIA (confidentiality, integrity, availability).
+Availability = Authorized users should be able to access data whenever they need to do so (see below)
+Integrity = Data should be maintained in a correct state and nobody should be able to improperly modify it, either accidentally or maliciously. E.g. Changing blood type (Hacking into hospital records) or disabling car brakes.
+Confidentially = Someone stole and misused our data. Only authorized users and processes should be able to access or modify data
+Cambridge Analytica (case) or fake cellular tower (to listen data).
+source:
+https://www.youtube.com/watch?v=GkJCI3_jbtg
+
+b) Name an unbreakable cipher and explain how it works. Can you name an example from history where a mistake in applying this algorithm has lead to disclosure of confidential data?
+The Vigenère cipher is a method of encrypting alphabetic text by using a series of interwoven Caesar ciphers, based on the letters of a keyword. It employs a form of polyalphabetic substitution. Source: https://en.wikipedia.org/wiki/Vigen%C3%A8re_cipher
+
+One-time pad cipher is a type of Vignere cipher which includes the following features −
+•	It is an unbreakable cipher.
+•	The key is exactly same as the length of message which is encrypted.
+•	The key is made up of random symbols.
+•	As the name suggests, key is used one time only and never used again for any other message to be encrypted.
+Due to this, encrypted message will be vulnerable to attack for a cryptanalyst. The key used for a one-time pad cipher is called pad, as it is printed on pads of paper.
+Why is it Unbreakable?
+The key is unbreakable owing to the following features 
+
+•	The key is as long as the given message.
+•	The key is truly random and specially auto generated.
+•	Key and plain text calculated as modulo 10/26/2.
+•	Each key should be used once and destroyed by both sender and receiver.
+•	There should be two copies of key: one with the sender and other with the receiver.
+
+Encryption
+To encrypt a letter, a user needs to write a key underneath the plaintext. The plaintext letter is placed on the top and the key letter on the left. The cross section achieved between two letters is the plain text. It is described in the example below 
+
+Plain text: THIS IS SECRET
+OTP-Key: XVHE UW NOPEGDZ
+Ciphertext: Q C P W CO FSRXHS
+In groups: QCPWC OFSRX HS
+ 
+Decryption
+To decrypt a letter, user takes the key letter on the left and finds cipher text letter in that row. The plain text letter is placed at the top of the column where the user can find the cipher text letter.
+Source: https://www.tutorialspoint.com/cryptography_with_python/cryptography_with_python_one_time_pad_cipher.htm
+
+b) Encrypt a message symmetrically, using any program you like.
+Combined below as an example.
+--------------------------------------------------------------------------------------------------------
+//There are two basic types of cryptosystems: symmetric (also known as conventional or secret key) and asymmetric //(public key.)
+
+c) Encrypt a message asymmetrically, using any program you like. If you want, you can combine tasks b and c.
+
+EnCt20806ee851b3e3d65260fe6881668174e66a4e4b00806ee851b3e3d65260fe688Z3zV4Zvj3QG
+UbgnKrl6c8Nh2wOhyCw77xLkOUdVRF7q6aRI=IwEmS
+
+Decrypt it at https://encipher.it
+
+d55740cd43bbf54e779973eaa049c32c8a9d0e0934f053f365769d30fcbcc01e
+
+or you create public key encryption vie email e.g. from outlook: 
+https://support.office.com/en-us/article/encrypt-email-messages-373339cb-bf1a-4509-b296-802a39d801dc
+
+d) Give examples of encryption algorithms that are computationally secure; and examples of those that are not.
+Ciphers like Caesar are easy to solve with compute power and “…Sha-512 is very secure, but also takes a lot of database space. If you want to use it, you should still use a salt to improve security. A salt is a string sequence that you add to the user's password to add special characters to it and makes it longer. This will help by making brute force more difficult and avoid the password to be found on an online database.”
+https://md5decrypt.net/en/Sha512/
+
+e) Find Diffie, Whitfield, and Martin Hellman: "New Directions in Cryptography". What problem does it solve? When was it published? How was this problem solved before this idea? Have you ever used any of these techniques in your own life? This is a very well-known article, so third party sources can also give you answers to these questions - you don't need to read and understand the whole article to answer the questions.
+It introduced Public Key Cryptography – modern internet’s corner stone. The key used for encryption can be made public.
+At the time you had to have private key before communicating one another.
+Published back in 1976.
+No need to share secret key beforehand anymore.
+RSA – had the physical dongle at the 2008, needed to sign into company’s systems. Or when I log into any system nowadays. 
+Source: https://www.youtube.com/watch?v=1IfPKS_alTk
+
+f) Find an example of an encryption product whose security seems suspect. You can look at marketing claims, omitted information or compare information to outside sources.
+Zoom - ZOOM MEETINGS AREN’T END-TO-END ENCRYPTED, DESPITE MISLEADING MARKETING.
+“… Generating Encryption Keys in China”
+https://theintercept.com/2020/04/03/zooms-encryption-is-not-suited-for-secrets-and-has-surprising-links-to-china-researchers-discover/
+“… So when you have a Zoom meeting, the video and audio content will stay private from anyone spying on your Wi-Fi, but it won’t stay private from the company.”
+source: https://theintercept.com/2020/03/31/zoom-meeting-encryption/ 
+“…without the protection of a password…”
+https://krebsonsecurity.com/2020/04/war-dialing-tool-exposes-zooms-password-problems/
+
+g) Decrypt this cyphertext "Zpv bsf b ibdlfs!"
+https://cryptii.com/pipes/caesar-cipher
+Found an online tool for this and the solution seems to be logical.
+“Caesar cipher is a basic letters substitution algorithm. It takes as input a message and apply to every letter a particular shift. This shift used to be 3, according to history, when it was use by Caesar to encrypt war messages (so for example a would become d, b will be e, and so on and so forth). Of course, you can choose any shift you want. This is basically a modulo 26 addition; Caesar cipher, as Polybius Square cipher, is a monoalphabetical cipher. Like the others of this kind, the problem of this cipher is its poor security. To break it, you can, like I do here, apply every shift to the ciphertext, and see if there's one that makes sense. The other way to break it is by looking to letters frequency. For example, we know that in English the e is very frequent, then the t, then a, etc. Then you look to couples of letters, for example et, at, th, etc, and finally you can break the code.”
+https://md5decrypt.net/en/Caesar/#results
+Caesar(1) = you are a hacker!
+x) Optional: Which single lower-case English word has this sha256sum? 2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824
+hello
+https://md5decrypt.net/en/Sha256/#answer
+2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824 : hello 
+
+Found in 0.056s
+
+
+
 
 
 
