@@ -161,10 +161,9 @@ h4
 a) Give practical examples of protecting and violating CIA (confidentiality, integrity, availability).
 Availability = Authorized users should be able to access data whenever they need to do so (see below)
 Integrity = Data should be maintained in a correct state and nobody should be able to improperly modify it, either accidentally or maliciously. E.g. Changing blood type (Hacking into hospital records) or disabling car brakes.
-Confidentially = Someone stole and misused our data. Only authorized users and processes should be able to access or modify data
-Cambridge Analytica (case) or fake cellular tower (to listen data).
-source:
-https://www.youtube.com/watch?v=GkJCI3_jbtg
+Confidentially = Someone stole and misused our data. Only authorized users and processes should be able to access or modify data, Cambridge Analytica (case) or fake cellular tower (to listen data).
+
+source:https://www.youtube.com/watch?v=GkJCI3_jbtg
 
 b) Name an unbreakable cipher and explain how it works. Can you name an example from history where a mistake in applying this algorithm has lead to disclosure of confidential data?
 The Vigenère cipher is a method of encrypting alphabetic text by using a series of interwoven Caesar ciphers, based on the letters of a keyword. It employs a form of polyalphabetic substitution. Source: https://en.wikipedia.org/wiki/Vigen%C3%A8re_cipher
@@ -185,7 +184,7 @@ The key is unbreakable owing to the following features
 •	There should be two copies of key: one with the sender and other with the receiver.
 
 Encryption
-To encrypt a letter, a user needs to write a key underneath the plaintext. The plaintext letter is placed on the top and the key letter on the left. The cross section achieved between two letters is the plain text. It is described in the example below 
+To encrypt a letter, a user needs to write a key underneath the plaintext. The plaintext letter is placed on the top and the key letter on the left. The cross section achieved between two letters is the plain text. It is described in the example below.
 
 Plain text: THIS IS SECRET
 OTP-Key: XVHE UW NOPEGDZ
@@ -240,6 +239,7 @@ Found an online tool for this and the solution seems to be logical.
 “Caesar cipher is a basic letters substitution algorithm. It takes as input a message and apply to every letter a particular shift. This shift used to be 3, according to history, when it was use by Caesar to encrypt war messages (so for example a would become d, b will be e, and so on and so forth). Of course, you can choose any shift you want. This is basically a modulo 26 addition; Caesar cipher, as Polybius Square cipher, is a monoalphabetical cipher. Like the others of this kind, the problem of this cipher is its poor security. To break it, you can, like I do here, apply every shift to the ciphertext, and see if there's one that makes sense. The other way to break it is by looking to letters frequency. For example, we know that in English the e is very frequent, then the t, then a, etc. Then you look to couples of letters, for example et, at, th, etc, and finally you can break the code.”
 https://md5decrypt.net/en/Caesar/#results
 Caesar(1) = you are a hacker!
+
 x) Optional: Which single lower-case English word has this sha256sum? 2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824
 hello
 https://md5decrypt.net/en/Sha256/#answer
