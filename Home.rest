@@ -320,6 +320,12 @@ But booting VM from this image my computer crashes. This happened twice, at firs
 
 EDIT: third try did the trick and Tails is running!
 
+Download Tails image from:
+
+https://tails.boum.org/install/vm-download/index.en.html#chrome-installation
+
+and boot your VM from that image. AND YOU ARE READY TO GO!
+
 
 Tor installation steps
 https://websiteforstudents.com/install-and-use-tor-browser-on-ubuntu-16-04-18-04/
