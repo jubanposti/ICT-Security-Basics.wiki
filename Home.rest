@@ -254,7 +254,7 @@ In Finland, it's legal to use TOR at the time of writing. If you reside in anoth
 z) As always, read the articles mentioned in literature and links.
 a) Install Tails and access TOR network (.onion addresses). (Explain in detail how you installed it, and how you got access to TOR).
 
-I followed these steps (
+I followed these steps:
 
 1.	Import the Tails signing key in your GnuPG keyring:
 2.	wget https://tails.boum.org/tails-signing.key
@@ -265,14 +265,13 @@ I followed these steps (
 7.	gpg --keyring=/usr/share/keyrings/debian-keyring.gpg --export chris@chris-lamb.co.uk | gpg --import
 8.	Verify the certifications made on the Tails signing key:
 9.	gpg --keyid-format 0xlong --check-sigs A490D0F4D311A4153E2BB7CADBB802B258ACD84F
-In the output of this command, look for the following line:
-sig!         0x1E953E27D4311E58 2020-03-19  Chris Lamb <chris@chris-lamb.co.uk>
 10.	Certify the Tails signing key with your own key:
 a. To make a non-exportable certification that will never be shared with others:
    gpg --lsign-key A490D0F4D311A4153E2BB7CADBB802B258ACD84F
 b. To make an exportable certification of the Tails signing key and publish it on the public key servers:
    gpg --sign-key A490D0F4D311A4153E2BB7CADBB802B258ACD84F
    gpg --send-keys A490D0F4D311A4153E2BB7CADBB802B258ACD84F
+
 Download and verify the USB image
 In this step, you will download the latest Tails USB image and verify it using the Tails signing key.
 1.	Download the USB image:
@@ -286,6 +285,7 @@ gpg: Signature made Mon May  4 20:45:43 2020 UTC
 gpg:                using RSA key FE029CB4AAD4788E1D7828E8A8B0F4E45B1B50E2
 gpg: Good signature from "Tails developers <tails@boum.org>" [full]
 gpg:                 aka "Tails developers (offline long-term identity key) <tails@boum.org>" [full]
+
 Verify in this output that:
 o	The date of the signature is the same.
 o	The signature is marked as Good signature since you certified the Tails signing key with your own key.
@@ -317,6 +317,8 @@ If you get a Permission denied error, try adding sudo at the beginning of the co
 sudo dd if=tails.img of=device bs=16M oflag=direct status=progress
 
 But booting VM from this image my computer crashes. This happened twice, at first the VM froze with critical error message. 
+
+EDIT: third try did the trick and Tails is running!
 
 
 Tor installation steps
@@ -401,5 +403,6 @@ f) What is the threat model for TOR?
 If someone control can sniff multiple nodes specially exit node and the first node.
 “Tor is effectively broken against an adversary that can watch both the client and destination end of a connection.”
 Authorities are co-operating with Tor developers and able to eavesdrop the traffic(?).
+If the traffic is not encrypted once it exits Tor.
 
 
