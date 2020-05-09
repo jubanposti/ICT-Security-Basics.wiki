@@ -249,8 +249,157 @@ Found in 0.056s
 
 
 
+h5
+In Finland, it's legal to use TOR at the time of writing. If you reside in another juristiction, laws might be different. Obviously, it's illegal to do illegal things in TOR, just like it's illegal to do illegal things anywhere. Only do legal things.
+z) As always, read the articles mentioned in literature and links.
+a) Install Tails and access TOR network (.onion addresses). (Explain in detail how you installed it, and how you got access to TOR).
 
-https://github.com/jubanposti/ICT-Security-Basics/commit/303e19088fbe75a408b8e1c357b7a7c8abecd503#commitcomment-39058378)
-![](https://github.com/jubanposti/ICT-Security-Basics/commit/303e19088fbe75a408b8e1c357b7a7c8abecd503#commitcomment-39058378)
+I followed these steps (
+
+1.	Import the Tails signing key in your GnuPG keyring:
+2.	wget https://tails.boum.org/tails-signing.key
+3.	gpg --import < tails-signing.key
+4.	Install the Debian keyring. It contains the OpenPGP keys of all Debian developers:
+5.	sudo apt install debian-keyring
+6.	Import the OpenPGP key of Chris Lamb, a former Debian Project Leader, from the Debian keyring into your keyring:
+7.	gpg --keyring=/usr/share/keyrings/debian-keyring.gpg --export chris@chris-lamb.co.uk | gpg --import
+8.	Verify the certifications made on the Tails signing key:
+9.	gpg --keyid-format 0xlong --check-sigs A490D0F4D311A4153E2BB7CADBB802B258ACD84F
+In the output of this command, look for the following line:
+sig!         0x1E953E27D4311E58 2020-03-19  Chris Lamb <chris@chris-lamb.co.uk>
+10.	Certify the Tails signing key with your own key:
+a. To make a non-exportable certification that will never be shared with others:
+   gpg --lsign-key A490D0F4D311A4153E2BB7CADBB802B258ACD84F
+b. To make an exportable certification of the Tails signing key and publish it on the public key servers:
+   gpg --sign-key A490D0F4D311A4153E2BB7CADBB802B258ACD84F
+   gpg --send-keys A490D0F4D311A4153E2BB7CADBB802B258ACD84F
+Download and verify the USB image
+In this step, you will download the latest Tails USB image and verify it using the Tails signing key.
+1.	Download the USB image:
+wget --continue http://dl.amnesia.boum.org/tails/stable/tails-amd64-4.6/tails-amd64-4.6.img
+2.	Download the signature of the USB image:
+wget https://tails.boum.org/torrents/files/tails-amd64-4.6.img.sig
+3.	Verify that the USB image is signed by the Tails signing key:
+TZ=UTC gpg --no-options --keyid-format long --verify tails-amd64-4.6.img.sig tails-amd64-4.6.img
+The output of this command should be the following:
+gpg: Signature made Mon May  4 20:45:43 2020 UTC
+gpg:                using RSA key FE029CB4AAD4788E1D7828E8A8B0F4E45B1B50E2
+gpg: Good signature from "Tails developers <tails@boum.org>" [full]
+gpg:                 aka "Tails developers (offline long-term identity key) <tails@boum.org>" [full]
+Verify in this output that:
+o	The date of the signature is the same.
+o	The signature is marked as Good signature since you certified the Tails signing key with your own key.
+Install Tails using dd
+1.	Make sure that the USB stick on which you want to install Tails is unplugged.
+2.	Execute the following command:
+ls -1 /dev/sd?
+It returns a list of the storage devices on the system. For example:
+/dev/sda
+3.	Plug in the USB stick on which you want to install Tails.
+All the data on this USB stick will be lost.
+4.	Execute again the same command:
+ls -1 /dev/sd?
+Your USB stick appears as a new device in the list.
+/dev/sda
+/dev/sdb
+5.	Take note of the device name of your USB stick.
+In this example, the device name of the USB stick is /dev/sdb. Yours might be different.
+If you are unsure about the device name, you should stop proceeding or you risk overwriting any hard disk on the system.
+6.	Execute the following commands to copy the USB image that you downloaded earlier to the USB stick.
+Replace:
+o	tails.img with the path to the USB image
+o	device with the device name found in step 5
+dd if=tails.img of=device bs=16M oflag=direct status=progress
+You should get something like this:
+dd if=/home/user/tails-amd64-3.12.img of=/dev/sdb bs=16M oflag=direct status=progress
+If no error message is returned, Tails is being copied on the USB stick. The copy takes some time, generally a few minutes.
+If you get a Permission denied error, try adding sudo at the beginning of the command:
+sudo dd if=tails.img of=device bs=16M oflag=direct status=progress
+
+But booting VM from this image my computer crashes. This happened twice, at first the VM froze with critical error message. 
+
+
+Tor installation steps
+https://websiteforstudents.com/install-and-use-tor-browser-on-ubuntu-16-04-18-04/
+Step 1: Install Official Tor Apt repository
+The easiest way to install Tor browser is via its official repository… To do that on Ubuntu, run the commands below to create a new repository file called tor.list file in the Apt directory…
+sudo nano /etc/apt/sources.list.d/tor.list
+Then copy and paste the lines below into the file and save…
+deb https://deb.torproject.org/torproject.org bionic main
+deb-src https://deb.torproject.org/torproject.org bionic main
+Save the file and exit.
+After that, run the commands below to download, then import the repository PGP key to Ubuntu..
+curl https://deb.torproject.org/torproject.org/A3C4F0F979CAA22CDBA8F512EE8CBC9E886DDD89.asc | sudo gpg --import 
+gpg --export A3C4F0F979CAA22CDBA8F512EE8CBC9E886DDD89 | sudo apt-key add -
+After that, continue below to install Tor browser..
+Step 2: Install Tor Browser
+Now that Tor’s repository and key installed on Ubuntu, run the commands below to update and refresh Ubuntu apt package list, then install Tor browser…
+sudo apt-get update
+sudo apt-get install tor deb.torproject.org-keyring torbrowser-launcher
+That should install the browser and launcher…
+To start the browser, run the command below:
+torbrowser-launcher
+Or go to the Activities Overview and search for Tor, then launch the browser and start browsing privately… When you launch it the first time, it will automatically download packages and tools…
+When the Tor Browser starts go to Config tick ‘Tor is censored in my country’ and ‘select a bridge’ 
+
+
+
+b) Browse TOR network, find, take screenshots and comment
+•	search engine for onion sites
+•	marketplace
+•	fraud
+•	forum
+ 
+Found some shady stuff on forums and fraud sites based on topics so I did not inspect any closer:
+
+https://github.com/jubanposti/ICT-Security-Basics/commit/303e19088fbe75a408b8e1c357b7a7c8abecd503#commitcomment-39058378
+
+https://github.com/jubanposti/ICT-Security-Basics/commit/303e19088fbe75a408b8e1c357b7a7c8abecd503#commitcomment-39058378
+
+c) Find an example where anonymity of TOR user was compromized. How was it done? Who did it? Could the deanonymization be replicated?
+
+I found several cases where authorities to break Tor's anonymity, but could’nt tell exactly how they did it. But I guess 
+2017 court case proves FBI can de-anonymize Tor users
+The means by which the FBI is able to de-anonymize Tor users and discover their real IP address remains classified information. In a 2017 court case, the FBI refused to divulge how it was able to do this, which ultimately led to pedophiles on the Tor network going free. From the Tech Times:
+In this case, the FBI managed to breach the anonymity Tor promises and the means used to collect the evidence from the dark web make up a sensitive matter. The technique is valuable to the FBI, so the government would rather compromise this case rather than release the source code it used.
+“The government must now choose between disclosure of classified information and dismissal of its indictment,” federal prosecutor Annette Hayes said in a court filing on Friday.
+The cat is out of the bag. The FBI (and presumably other government agencies) has proven to be fully capable of de-anonymizing Tor users. Most Tor promoters simply ignore these different cases and the obvious implications.
+Source: https://restoreprivacy.com/tor/
+
+“So I'm totally anonymous if I use Tor?”
+No.
+Source https://2019.www.torproject.org/docs/faq.html.en#CanExitNodesEavesdrop
+
+Tor weaknesses:
+Most exit nodes block traffic to port 25 used by SMTP to prevent the Tor network from being used for spam. It is also not considered good if the user uses disproportionately large amounts of bandwidth, as most servers are maintained by volunteers with their own money.
+
+Because the number of volunteer nodes is limited compared to the large number of users, the connection on a Tor network is usually much slower than normal.
+
+Tor software can circumvent Internet censorship in the states that practice it. However, the connection may be very slow because the authorities may slow down the speed of encrypted connections with the intention of reducing the amount of secure communication. Source?
+
+When using the Tor network, when the traffic leaves the Tor network, the exit node nodes see all the traffic unencrypted, unless it is separately encrypted, for example with an HTTPS connection. For example, when e-mail is read through the Tor network using an unencrypted protocol, the administrator of the exit node sees the user name, password, and content of the e-mails.
+Source: https://fi.wikipedia.org/wiki/Tor_(verkko)
+
+“Tor network exit nodes found to be sniffing passing traffic”
+source: https://www.scmagazineuk.com/tor-network-exit-nodes-found-sniffing-passing-traffic/article/1479106
+
+d) What other pseudonymous/anonymous networks are there?
+
+I2P - THE INVISIBLE INTERNET-HANKE
+https://geti2p.net/fi/
+Freenet
+https://freenetproject.org/
+e) In your own words, how does anonymity work in TOR? (e.g. how does it use: public keys, encryption, what algorithms?)
+
+Onion routing:
+Tor works like onion: message is encrypted in multiple layers (adds). Tor tries to anonymise your traffic with multiple layers and sending it through several nodes. Each node only encrypts enough information in a packet to where to send it next – so none of the node knows both your identity and where you are browsing.
+But when your data leaves Tor network through an exit node (the very last Tor node) and it is sent to its destination it is not necessarily encrypted. Any encrypted information is readable by both the exit node operator and in the destination.
+The Tor browser tries to tackle this issue by using encrypted standard as much as possible, disabling plugins etc. that might leak ip- address.
+“The encryption used is normally AES (Advanced Encryption Standard with the key being shared via Diffie-Hellman.” Source: https://skerritt.blog/how-does-tor-really-work/
+f) What is the threat model for TOR?
+
+If someone control can sniff multiple nodes specially exit node and the first node.
+“Tor is effectively broken against an adversary that can watch both the client and destination end of a connection.”
+Authorities are co-operating with Tor developers and able to eavesdrop the traffic(?).
 
 
