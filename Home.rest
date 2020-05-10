@@ -326,7 +326,7 @@ Download Tails image from:
 
 https://tails.boum.org/install/vm-download/index.en.html#chrome-installation
 
-and boot your VM from that image. AND YOU ARE READY TO GO!
+and boot your VM from that image. AND YOU ARE READY TO GO! Tails got build in Tor browser.
 
 
 Tor installation steps
