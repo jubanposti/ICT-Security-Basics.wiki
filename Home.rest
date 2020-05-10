@@ -364,6 +364,10 @@ Dark Web Hackers: "Have you tried to buy hacking services?"
 
 https://github.com/jubanposti/ICT-Security-Basics/commit/303e19088fbe75a408b8e1c357b7a7c8abecd503#commitcomment-39066042
 
+Credit card information:
+
+https://github.com/jubanposti/ICT-Security-Basics/commit/303e19088fbe75a408b8e1c357b7a7c8abecd503#commitcomment-39066060
+
 Found some shady stuff on forums and fraud sites based on topics so I did not inspect any closer:
 
 
