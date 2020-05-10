@@ -377,10 +377,10 @@ https://github.com/jubanposti/ICT-Security-Basics/commit/303e19088fbe75a408b8e1c
 
 https://github.com/jubanposti/ICT-Security-Basics/commit/303e19088fbe75a408b8e1c357b7a7c8abecd503#commitcomment-39058378
 
-c) Find an example where anonymity of TOR user was compromized. How was it done? Who did it? Could the deanonymization be replicated?
+c) Find an example where anonymity of TOR user was compromised. How was it done? Who did it? Could the deanonymization be replicated?
 
-I found several cases where authorities to break Tor's anonymity, but could’nt tell exactly how they did it. But I guess 
-2017 court case proves FBI can de-anonymize Tor users
+I found several cases where authorities have break Tor's anonymity, but couldn't tell exactly how they did it. But I guess 
+2017 court case proves FBI can de-anonymize Tor users.
 The means by which the FBI is able to de-anonymize Tor users and discover their real IP address remains classified information. In a 2017 court case, the FBI refused to divulge how it was able to do this, which ultimately led to pedophiles on the Tor network going free. From the Tech Times:
 In this case, the FBI managed to breach the anonymity Tor promises and the means used to collect the evidence from the dark web make up a sensitive matter. The technique is valuable to the FBI, so the government would rather compromise this case rather than release the source code it used.
 “The government must now choose between disclosure of classified information and dismissal of its indictment,” federal prosecutor Annette Hayes said in a court filing on Friday.
