@@ -446,22 +446,31 @@ According to Investopedia they used $11 million from their $65 million pay-out f
 b) Is it legal to own BitCoin in Finland? Why do you think so?
 Found this information on sijoitustieto.fi:
 Compared to International status, Bitcoin has a good legal position in Finland. Bitcoins are legal to buy and sell products and services without separate acknowledgments or other action. Bitcoin users are not specifically monitored and are not required to take recognition measures. The Finnish authorities have never criminalized the use of Bitcoin. The purchase of bitcoins in Finland is VAT-free, which is in line with the interpretations made by the European Union courts in the case. If the price of bitcoins increases significantly, capital gains will have to be paid on this price increase. Capital tax is calculated according to how much the price of bitcoin has risen from the time of purchase to the time of sale. Taxation is based on the taxpayer's own declaration. Mined bitcoins must also be taxed at the time of sale. According to the law Bitcoin collection is treated in the same way as, for example, collecting goods and does not require a fundraising permit.
+
 c) What's a block chain? Give a simple but detailed explanation. (Feel free to use the most narrow and simple definition of blockchain - no need to consider a whole cryptocurrency).
+
 “The blockchain is an incorruptible digital ledger of economic transactions that can be programmed to record not just financial transactions but virtually everything of value.”
 Don and Alex Tapscott: Blockchain Revolution 
+
 “A blockchain is a continuously growing list of record, called blocks, which are linked and secured using cryptography.” 
 Wikipedia
+
 Incorruptible, Digital ledger, continuously growing list of records, linked and secured using cryptography 
 Blockchain is based on trust, when the blocks are added to chain the copies are sent to everyone participating in the network. Trust is gained because so many people have a copy. If 100 people have the copy of the chain and someone tries to change one of the blocks and even if the change it’s added to the chain, there are still 99 people who don’t agreed with that change.
+
 Each block is formed by a record of transactions (just like traditional ledger) but could be any piece of information transactions.
+
 Data storage in the block chain is designed to kept in a way that is impossible (or at least very difficult) to change the data once it’s in a blockchain without being detected by other users. Because it is based on multiple user approvals of each block.  
+
 Data is gathered and stored into blocks, then those blocks are connected together securely using cryptography. When the transaction are brought onto block, they are hashed or signed with digital fingerprint to link the transactions together with each other. The blocks are then tight together with a block hash and each block knows its previous block address to form a chain.
+
 The person who creates a block has to solve a complex mathematical puzzle by calculating the block address (mining the block with a proof of work). The block Is designed to be computationally expensive.
 So, if you wanted to change one block of 1000 blocks long chain, and it takes 10 minutes to calculate each block you need 166 hours to calculate the whole chain.
 The longer the chain the more secure it is, because it takes more time to calculate.
 Blockchain is great for storing transactions when you need trust.
 
 d) Not BitCoin. Give examples of some AltCoins, crypto currencies competing with BitCoin. For each AltCoin: how does it differ, what's it's claim for fame?
+
 Ether is the coin with Etherium “blockchain app platform”:
 “Developers who want to create apps, or “smart contracts,” on the Ethereum blockchain need the Ether token to pay nodes to host it, while users of Ethereum-based apps may need Ether to pay for services in those apps. People could also sell services outside the Ethereum network and accept payment in Ether, or Ether tokens could be sold for cash on an exchange—just like Bitcoin.” https://www.howtogeek.com/
 Much similar like Bitcoin. But some say Etherium’s blockchain called Etherium is more agile (It can do more with less, huh?). Some companies e.g. Barclays is using Etherium’s smart contracts to trade derivatives.
@@ -482,7 +491,9 @@ Scrypt, on the other hand, uses not only computing power but also memory. This i
 
 This means that scrypt requires both increasing memory and computing power.” 
 https://www.quora.com/What-is-the-difference-between-SHA-256-and-Scrypt
+
 New Litecoin, like Bitcoin, are created during mining because they both use the Proof of Work consensus algorithm. The number of Litecoin on the market is growing all the time, but the pace is slowing steadily like Bitcoin. Currently, only 12.5 new Litecoins come out with each block, and the number is always halved every 840,000 blocks. The previous halving occurred in August 2019.
+
 A new Litecoin block is created about every 2.5 minutes - the corresponding figure for Bitcoin is 10 minutes. As a result, Litecoin's transactions move four times faster. This is counterbalanced by reduced safety, as reorganization of blocks is also possible four times faster.
 Source: https://bitcoinkeskus.com/
 Smart contracts, pieces of code that live on the blockchain and execute commands exactly who they are told to by shared logic, data logic layer, read other contracts, decide, send Ether and execute other contracts as well.
@@ -495,11 +506,15 @@ f) Prepare a 5-7-minute presentation on the subject you reserved. We'll have pre
 Presentation below – added later
 
 g) Voluntary: Buy some BitCoin. If you're new to this, don't risk a lot of money.
+
 You could buy Bitcoins e.g. https://bittiraha.fi/. I think now it’s not the time to buy Bitcoins. I have owned them via funds, but you purchase them directly from users or via some vendor. Please be very careful when you buy the and don’t trust the smaller ones.
 h) Voluntary: When do you have to pay taxes for BitCoin in Finland? (If you want, you can instead check taxation in another country)
+
 This is already included answer above:
 If the price of bitcoins increases significantly, capital gains will have to be paid on this price increase. Capital tax is calculated according to how much the price of bitcoin has risen from the time of purchase to the time of sale. Taxation is based on the taxpayer's own declaration
+
 i) Voluntary: Describe a simple cryptocurrency (you can invent one yourself or use an existing toy example).
+
 j) Voluntary: Secret or public? Find some transactions on a BitCoin account that is related to a case that has had publicity.
 
 
