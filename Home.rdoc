@@ -127,11 +127,11 @@ source: owasp.org
 d)
 
 In Strategic level:
--	Understand the organization’s current business conditions and the value of data.
--	Consider the organization’s risk profile and how interesting it is in the eye of a hacker.
--	Ensure the availability and capability of necessary staff for the strategy execution and periods of manual and 
- automated testing.
--	Hacker events for finding vulnerabilities maybe?
+* 	Understand the organization’s current business conditions and the value of data.
+* 	Consider the organization’s risk profile and how interesting it is in the eye of a hacker.
+* 	Ensure the availability and capability of necessary staff for the strategy execution and periods of manual and 
+        automated testing.
+*	Hacker events for finding vulnerabilities maybe?
 
 Example Attack Scenarios:
 
