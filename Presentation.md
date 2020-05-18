@@ -69,7 +69,7 @@ and Virtual proxies allows to support multiple authentication schemes.
 When user is authenticated and gained access to QS, authorization through an attribute-based
 access control (ABAC) model grants application visibility.
 
-**Attribute Based Access Control (ABAC) **
+****Attribute Based Access Control (ABAC)
 
 ABAC is defined as an access control method where user requests to perform actions on
 resources are granted based on assigned attributes of the user, assigned attributes of the resource, environment conditions, and a set of security rules that are specified in terms of those attributes and conditions. Attributes from Active Directory, LDAP (The Lightweight Directory Access Protocol is an open, vendor-neutral, industry standard application protocol for accessing and maintaining distributed directory information services over an Internet Protocol (IP) network), and databases are loaded into QS. Attributes can be defined and managed also in the QS.
