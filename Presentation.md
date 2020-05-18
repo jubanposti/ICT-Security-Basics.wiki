@@ -69,7 +69,7 @@ and Virtual proxies allows to support multiple authentication schemes.
 When user is authenticated and gained access to QS, authorization through an attribute-based
 access control (ABAC) model grants application visibility.
 
-****Attribute Based Access Control (ABAC)
+### Attribute Based Access Control (ABAC)
 
 ABAC is defined as an access control method where user requests to perform actions on
 resources are granted based on assigned attributes of the user, assigned attributes of the resource, environment conditions, and a set of security rules that are specified in terms of those attributes and conditions. Attributes from Active Directory, LDAP (The Lightweight Directory Access Protocol is an open, vendor-neutral, industry standard application protocol for accessing and maintaining distributed directory information services over an Internet Protocol (IP) network), and databases are loaded into QS. Attributes can be defined and managed also in the QS.
@@ -110,14 +110,13 @@ User Access workflow from security point of view:
 ![image](https://user-images.githubusercontent.com/63200649/82207104-f872fa80-9911-11ea-8fe1-8f17b3961073.png)
 
 1. A user makes a request for Qlik Sense content.
-2. The Qlik Sense proxy service authenticates the user and creates a session cookie in the browser.**
+2. The Qlik Sense proxy service authenticates the user and creates a session cookie in the browser.
 3. The session cookie identifies the user to Qlik Sense and synchronizes with a user directory to import attributes. At 
      the same time, the rules engine authorizes the user to access Qlik Sense content using the attribute-based access 
-     control model.**
-4. The session state for the user is created in the engine. The engine performs dynamic data**
-**reduction using section access.**
-**5. The engine sends content through a web socket connection to the client to render Qlik**
-**Sense content.**
+     control model.
+4. The session state for the user is created in the engine. The engine performs dynamic data reduction using section 
+ access.
+5. The engine sends content through a web socket connection to the client to render Qlik Sense content.
 
 ## And what the Security whitepaper does not tell you…
 
