@@ -132,8 +132,8 @@ How the data flows and transforms - "best practice".
 
 Why encrypt, my data is safe with section access. Right? 
 
-*** QVD Vulnerability**
-*** Breaking into the. QVF (Application)**
+* QVD Vulnerability
+* Breaking into the. QVF (Application)
 
 ### **Encryption is needed in the case where data is highly sensitive.**
 
