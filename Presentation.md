@@ -6,28 +6,33 @@ QS Enterprise on Windows provides visualization that is scalable, secure, and go
 
 It can be deployed on-premise or in a customer-or partner-managed cloud. To ensure platform security, it leverages internal and external resources to manage access, authentication, authorization, and data governance on four levels.
 
-****Network Security
+**Network Security**
 o	All communication between Qlik Sense services and web clients use web protocols using Transport Layer Security (TLS). TLS uses digital certificates to encrypt information exchanged between services, servers, and clients.
-****Server Security
+**Server Security**
 o	OS security controls certificates, storage, memory, and CPU resources.
-Process Security****
+**Process Security**
 o	Testing against know security issues
-****Application Security
+**Application Security**
 o	Attribute Based Access Control (ABAC)
 o	Data reduction (Section Access)
 
 ## From Confidentiality, Integrity and Availability (CIA) point of view:
 
 ### Confidentiality
+
 * encrypting network connections with Transport Layer Security (TLS)
 * leveraging the operating system file system and server access controls to protect content on QS nodes
 * protecting memory using operating system controls
 * securing application access at the resource level
 * encrypting sensitive information (e.g. passwords and data connection strings)
 * protecting application data using data reduction
+
 ### Integrity
+
 * OS controls like the file system are leveraged to provide integrity by protecting data at rest, encrypting sensitive information, and preventing data write back to the source system.
+
 ### Availability
+
 * QS deployed in a (cloud/multi-cloud) multi node environment is designed for resiliency and reliability.
 
 ## Authentication
@@ -99,11 +104,10 @@ User Access workflow from security point of view:
 ![image](https://user-images.githubusercontent.com/63200649/82207104-f872fa80-9911-11ea-8fe1-8f17b3961073.png)
 
 **1. A user makes a request for Qlik Sense content.**
-**2. The Qlik Sense proxy service authenticates the user and creates a session cookie in the**
-**browser.**
-**3. The session cookie identifies the user to Qlik Sense and synchronizes with a user**
-**directory to import attributes. At the same time, the rules engine authorizes the user to**
-**access Qlik Sense content using the attribute-based access control model.**
+**2. The Qlik Sense proxy service authenticates the user and creates a session cookie in the browser.**
+**3. The session cookie identifies the user to Qlik Sense and synchronizes with a user directory to import attributes. At 
+     the same time, the rules engine authorizes the user to access Qlik Sense content using the attribute-based access 
+     control model.**
 **4. The session state for the user is created in the engine. The engine performs dynamic data**
 **reduction using section access.**
 **5. The engine sends content through a web socket connection to the client to render Qlik**
@@ -112,8 +116,11 @@ User Access workflow from security point of view:
 ## And what the Security whitepaper does not tell you…
 
 Data flow structure, so called ETL:
+
 ![image](https://user-images.githubusercontent.com/63200649/82207129-03c62600-9912-11ea-833b-5313db029e48.png)
+
 How the data flows and transforms - "best practice". 
+
 ![image](https://user-images.githubusercontent.com/63200649/82207155-0f195180-9912-11ea-9b29-5ce67a928004.png)
 
 **The capability to encrypt both applications (.QVFs) and/or data (.QVDs) at rest was first introduced in Qlik Sense Enterprise on Windows September 2019.** 
