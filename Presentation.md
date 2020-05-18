@@ -176,18 +176,20 @@ Certificates are used when products communicate with each other. They also use c
 
 ### Encryption and keys
 
-The kind of encryption used in certificates in Qlik products requires a pair of keys (asymmetric encryption). The public key is shared. The private key is used only by the owner. Source: https://help.qlik.com/en-US/sense/June2019/Subsystems/PlanningQlikSenseDeployments/Content/Sense_Deployment/Certificates.htm
+The kind of encryption used in certificates in Qlik products requires a pair of keys (asymmetric encryption). The public key is shared. The private key is used only by the owner. 
 
 ## QAP (Qlik Analytics Platform)
 
 With Qlik’s analytic platform the data can be made available to your own organization, for example through an intranet, or the necessary information can be shared embedded with customers and partners.
 
-In security, a demilitarized area (including a demilitarized zone, DMZ) requires a physical or logical subnet that connects an organization to a more insecure area owned by the Internet. The purpose of the demilitarized area as one of the additional security level organization's local area network.  - Wikipedia
+In security, a demilitarized area (including a demilitarized zone, DMZ) requires a physical or logical subnet that connects an organization to a more insecure area owned by the Internet. The purpose of the demilitarized area as one of the additional security level organization's local area network.  -Wikipedia
 
 
 ![image](https://user-images.githubusercontent.com/63200649/82209615-37a34a80-9916-11ea-8ba5-430ff789db33.png)
 
 
 OWASP Top 10 Web Application Security Risks. Example QAP- site: https://avointieto.ruokavirasto.fi/
+
+Source: WP-Qlik-Sense-Security-Overview.pdf and https://help.qlik.com/
 
 
