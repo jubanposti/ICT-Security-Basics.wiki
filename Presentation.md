@@ -1,4 +1,4 @@
-# ## ### # ## QLIK SENSE ENTERPRISE ON WINDOWS
+# QLIK SENSE ENTERPRISE ON WINDOWS
 
 Qlik Sense is Qlik’s platform for different analytics use cases. Visualizations are responsive and therefore consumable via browser, no applications other installations needed. It is an ecosystem of Analytics (from interactive visualization to static reporting). It runs on the Qlik Associative Engine, which allows users explore information without the limitations of query-based tools. (QS = Qlik Sense afterwards).
 
@@ -87,10 +87,15 @@ In monitoring and logging tools you will see all the information from CPU usage,
 Data reduction determines what data users and groups are allowed to see when they enter an application. Data reduction is known as section access. It performs row and column level security. With section access, a single application may hold data for multiple users or groups. Through the authentication and authorization process, user information is sent into the application to dynamically reduce the data so that users access only the data they are allowed to view. 
 
 Overview of data reduction:
+
 ![image](https://user-images.githubusercontent.com/63200649/82207021-dda08600-9911-11ea-8e0f-e1b62c0ed397.png)
+
 Data reduction more detailed:
+
 ![image](https://user-images.githubusercontent.com/63200649/82207065-ea24de80-9911-11ea-8690-c825a0c73518.png)
+
 User Access workflow from security point of view:
+
 ![image](https://user-images.githubusercontent.com/63200649/82207104-f872fa80-9911-11ea-8fe1-8f17b3961073.png)
 
 **1. A user makes a request for Qlik Sense content.**
@@ -171,7 +176,6 @@ In security, a demilitarized area (including a demilitarized zone, DMZ) requires
 ![image](https://user-images.githubusercontent.com/63200649/82209615-37a34a80-9916-11ea-8ba5-430ff789db33.png)
 
 
-OWASP Top 10 Web Application Security Risks
-Example QAP- site: https://avointieto.ruokavirasto.fi/
+OWASP Top 10 Web Application Security Risks. Example QAP- site: https://avointieto.ruokavirasto.fi/
 
 
