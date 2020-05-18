@@ -6,15 +6,21 @@ QS Enterprise on Windows provides visualization that is scalable, secure, and go
 
 It can be deployed on-premise or in a customer-or partner-managed cloud. To ensure platform security, it leverages internal and external resources to manage access, authentication, authorization, and data governance on four levels.
 
-**Network Security**
-o	All communication between Qlik Sense services and web clients use web protocols using Transport Layer Security (TLS). TLS uses digital certificates to encrypt information exchanged between services, servers, and clients.
-**Server Security**
-o	OS security controls certificates, storage, memory, and CPU resources.
-**Process Security**
-o	Testing against know security issues
-**Application Security**
-o	Attribute Based Access Control (ABAC)
-o	Data reduction (Section Access)
+### Network Security
+
+* 	All communication between Qlik Sense services and web clients use web protocols using Transport Layer Security (TLS). TLS uses digital certificates to encrypt information exchanged between services, servers, and clients.
+### Server Security
+
+* 	OS security controls certificates, storage, memory, and CPU resources.
+
+### Process Security 
+
+* 	Testing against know security issues
+
+### Application Security
+
+* 	Attribute Based Access Control (ABAC)
+* 	Data reduction (Section Access)
 
 ## From Confidentiality, Integrity and Availability (CIA) point of view:
 
@@ -103,12 +109,12 @@ User Access workflow from security point of view:
 
 ![image](https://user-images.githubusercontent.com/63200649/82207104-f872fa80-9911-11ea-8fe1-8f17b3961073.png)
 
-**1. A user makes a request for Qlik Sense content.**
-**2. The Qlik Sense proxy service authenticates the user and creates a session cookie in the browser.**
-**3. The session cookie identifies the user to Qlik Sense and synchronizes with a user directory to import attributes. At 
+1. A user makes a request for Qlik Sense content.
+2. The Qlik Sense proxy service authenticates the user and creates a session cookie in the browser.**
+3. The session cookie identifies the user to Qlik Sense and synchronizes with a user directory to import attributes. At 
      the same time, the rules engine authorizes the user to access Qlik Sense content using the attribute-based access 
      control model.**
-**4. The session state for the user is created in the engine. The engine performs dynamic data**
+4. The session state for the user is created in the engine. The engine performs dynamic data**
 **reduction using section access.**
 **5. The engine sends content through a web socket connection to the client to render Qlik**
 **Sense content.**
